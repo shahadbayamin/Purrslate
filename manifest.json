@@ -1,0 +1,91 @@
+{
+  "manifest_version": 3,
+  "name": "Purrslate — تعلّم الإنجليزية أثناء المشاهدة",
+  "short_name": "Purrslate",
+  "version": "2.3.4",
+  "description": "حوّل يوتيوب، نتفلكس، ديزني+، وأي مقالة على الويب إلى فصل لتعلّم الإنجليزية: ترجمة فورية، ترجمة مزدوجة ملوّنة، وبطاقات تعليمية ذكية.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Purrslate",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://api.mymemory.translated.net/*",
+    "https://translate.googleapis.com/*",
+    "https://*.youtube.com/*",
+    "https://*.netflix.com/*",
+    "https://*.disneyplus.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/icon48.png", "icons/icon128.png", "popup/logo.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.youtube.com/*"],
+      "js": [
+        "content-scripts/subtitle-common.js",
+        "content-scripts/youtube.js",
+        "content-scripts/article.js",
+        "content-scripts/live-caption.js"
+      ],
+      "css": ["styles/overlay.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.netflix.com/*"],
+      "js": [
+        "content-scripts/subtitle-common.js",
+        "content-scripts/netflix.js",
+        "content-scripts/article.js",
+        "content-scripts/live-caption.js"
+      ],
+      "css": ["styles/overlay.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.disneyplus.com/*"],
+      "js": [
+        "content-scripts/subtitle-common.js",
+        "content-scripts/disneyplus.js",
+        "content-scripts/article.js",
+        "content-scripts/live-caption.js"
+      ],
+      "css": ["styles/overlay.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "exclude_matches": [
+        "https://*.youtube.com/*",
+        "https://*.netflix.com/*",
+        "https://*.disneyplus.com/*"
+      ],
+      "js": [
+        "content-scripts/subtitle-common.js",
+        "content-scripts/article.js",
+        "content-scripts/live-caption.js"
+      ],
+      "css": ["styles/overlay.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

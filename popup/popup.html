@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Purrslate</title>
+  <!-- التصميم مدمج هنا مباشرة حتى يبقى ثابتاً ولا ينبدل بأي ملف خارجي -->
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 320px; margin: 0;
+      font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #ffffff; color: #3a2a20;
+    }
+    .lw-header { background: #ffffff; color: #3a2a20; padding: 14px 16px 0; border-bottom: 1px solid #eee; }
+    .lw-logo { font-weight: 700; font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .lw-logo-img { width: 24px; height: 24px; border-radius: 6px; object-fit: contain; }
+    .lw-tabs { display: flex; gap: 4px; }
+    .lw-tab { flex: 1; background: #f3f1ee; border: none; color: #9a8b7d; padding: 8px 0; border-radius: 8px 8px 0 0; cursor: pointer; font-size: 13px; }
+    .lw-tab.active { background: #ffffff; color: #3a2a20; font-weight: 700; box-shadow: inset 0 -2px 0 #8a5a2b; }
+    .lw-panel { display: none; padding: 14px 16px; }
+    .lw-panel.active { display: block; }
+    .lw-field { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; }
+    .lw-field select { padding: 4px 8px; border-radius: 6px; border: 1px solid #ddd; }
+    .lw-field input[type="range"] {
+      width: 130px; -webkit-appearance: none; appearance: none; height: 6px;
+      border-radius: 4px; background: #d9d2c7; outline: none; cursor: pointer;
+    }
+    .lw-field input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px;
+      border-radius: 50%; background: #8a5a2b; border: 2px solid #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.35); cursor: pointer;
+    }
+    .lw-color-field { align-items: center; }
+    .lw-swatch { width: 46px; height: 26px; border-radius: 7px; cursor: pointer; border: 2px solid rgba(0,0,0,0.15); box-shadow: 0 1px 3px rgba(0,0,0,0.15); padding: 0; }
+    .lw-color-menu {
+      margin: 14px 0 18px; background: #ffffff; border: 1px solid #e0e0e0; border-radius: 10px;
+      padding: 10px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .lw-color-menu[hidden] { display: none; }
+    .lw-color-dot { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.12); cursor: pointer; padding: 0; transition: transform 0.08s ease; }
+    .lw-color-dot:hover { transform: scale(1.25); z-index: 1; }
+    .lw-color-dot.selected { border: 2px solid #8a5a2b; box-shadow: 0 0 0 1px #fff inset; }
+    .lw-stats { display: flex; justify-content: space-around; text-align: center; margin-bottom: 12px; gap: 8px; }
+    .lw-stats > div { flex: 1; background: #f5f2ee; border-radius: 8px; padding: 8px 4px; font-size: 11px; color: #8a7a6c; display: flex; flex-direction: column; gap: 2px; }
+    .lw-stats b { font-size: 17px; color: #3a2a20; }
+    .lw-cards-list { display: flex; flex-direction: column; gap: 8px; }
+    .lw-card { display: flex; justify-content: space-between; align-items: center; background: #f7f4f0; border-radius: 10px; padding: 9px 11px; gap: 8px; }
+    .lw-card-word { font-weight: 700; font-size: 14px; }
+    .lw-card-translation { font-size: 12px; color: #6a5c4e; }
+    .lw-card-actions { display: flex; align-items: center; gap: 6px; }
+    .lw-card-status { border: none; cursor: pointer; font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 7px; background: #ffe8c2; color: #b26a00; }
+    .lw-card-status.status-known { background: #d3f5dd; color: #1a7f3d; }
+    .lw-card-delete { border: none; background: transparent; cursor: pointer; font-size: 14px; opacity: 0.7; }
+    .lw-card-delete:hover { opacity: 1; }
+    .lw-hint { font-size: 12px; color: #9a8b7d; line-height: 1.6; text-align: center; }
+    .lw-email-field small { color: #9a8b7d; font-size: 10px; }
+    .lw-email-field input {
+      width: 140px; padding: 5px 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 12px; text-align: left; direction: ltr;
+    }
+    .lw-lc-card { background: linear-gradient(135deg, rgba(138,90,43,0.14), rgba(103,224,139,0.10)); border: 1px solid rgba(138,90,43,0.35); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+    .lw-lc-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .lw-lc-desc { font-size: 11.5px; line-height: 1.6; opacity: 0.85; margin: 0 0 10px; }
+    .lw-lc-btn { width: 100%; border: none; border-radius: 9px; padding: 10px 12px; font-size: 13px; font-weight: 700; cursor: pointer; background: #8a5a2b; color: #fff; }
+    .lw-lc-btn:hover { background: #6b4229; }
+    .lw-lc-btn:disabled { opacity: 0.6; cursor: default; }
+    .lw-lc-btn-active { background: #e03131; }
+    .lw-lc-status { font-size: 11px; line-height: 1.55; opacity: 0.8; margin-top: 8px; min-height: 1px; }
+
+    /* ===== المظهر الداكن ===== */
+    body[data-theme="dark"] { background: #1f1f21; color: #f2f2f7; }
+    body[data-theme="dark"] .lw-header { background: #1f1f21; color: #f2f2f7; border-bottom: 1px solid #333; }
+    body[data-theme="dark"] .lw-logo { color: #f2f2f7; }
+    body[data-theme="dark"] .lw-tab { background: #2b2b2e; color: #9a9aa0; }
+    body[data-theme="dark"] .lw-tab.active { background: #1f1f21; color: #fff; box-shadow: inset 0 -2px 0 #8a5a2b; }
+    body[data-theme="dark"] .lw-field select { background: #2b2b2e; color: #f2f2f7; border-color: #444; }
+    body[data-theme="dark"] .lw-field input[type="range"] { background: #3a3a3d; }
+    body[data-theme="dark"] .lw-color-menu { background: #2b2b2e; border-color: #444; }
+    body[data-theme="dark"] .lw-stats > div { background: #2b2b2e; color: #b8b8be; }
+    body[data-theme="dark"] .lw-stats b { color: #fff; }
+    body[data-theme="dark"] .lw-card { background: #2b2b2e; }
+    body[data-theme="dark"] .lw-card-translation { color: #c8c0b6; }
+    body[data-theme="dark"] .lw-hint { color: #9a9aa0; }
+  </style>
+</head>
+<body>
+  <header class="lw-header">
+    <div class="lw-logo"><img src="logo.png" class="lw-logo-img" alt="Purrslate" /> Purrslate</div>
+    <div class="lw-tabs">
+      <button class="lw-tab active" data-tab="settings">الإعدادات</button>
+      <button class="lw-tab" data-tab="flashcards">البطاقات</button>
+    </div>
+  </header>
+
+  <section id="tab-settings" class="lw-panel active">
+    <label class="lw-field">
+      <span>المظهر</span>
+      <select id="theme">
+        <option value="dark">داكن</option>
+        <option value="light">فاتح</option>
+      </select>
+    </label>
+
+    <label class="lw-field">
+      <span>أتعلّم</span>
+      <select id="sourceLang">
+        <option value="en">الإنجليزية</option>
+        <option value="fr">الفرنسية</option>
+        <option value="es">الإسبانية</option>
+        <option value="de">الألمانية</option>
+        <option value="ja">اليابانية</option>
+        <option value="ko">الكورية</option>
+      </select>
+    </label>
+
+    <label class="lw-field">
+      <span>الترجمة إلى</span>
+      <select id="targetLang">
+        <option value="ar">العربية</option>
+      </select>
+    </label>
+
+    <label class="lw-field">
+      <span>حجم خط الترجمة: <b id="fontSizeVal">22</b></span>
+      <input type="range" id="subtitleFontSize" min="12" max="48" step="1" />
+    </label>
+
+    <div class="lw-field lw-color-field">
+      <span>لون الترجمة</span>
+      <button type="button" id="colorSwatch" class="lw-swatch" aria-label="اختر لون الترجمة"></button>
+    </div>
+    <div id="colorMenu" class="lw-color-menu" hidden></div>
+
+  </section>
+
+  <section id="tab-flashcards" class="lw-panel">
+    <div id="flashcards-stats" class="lw-stats"></div>
+    <div id="flashcards-list" class="lw-cards-list"></div>
+    <p id="flashcards-empty" class="lw-hint" style="display:none">
+      لا توجد كلمات محفوظة بعد. اضغط على أي كلمة في الترجمة أو حدّد نصاً في
+      مقالة لإضافتها هنا.
+    </p>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

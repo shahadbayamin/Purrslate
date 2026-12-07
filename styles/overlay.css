@@ -1,0 +1,127 @@
+/* overlay.css — أنماط صندوق الترجمة المزدوجة والبطاقات المنبثقة */
+
+.lw-subtitle-box {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  max-width: 85%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.lw-line {
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 4px 14px;
+  border-radius: 6px;
+  text-align: center;
+  line-height: 1.5;
+  font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  pointer-events: auto;
+}
+
+.lw-line-translated {
+  font-size: 0.75em;
+  color: #a7dcff;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.lw-line-translated-solo {
+  font-size: 1.05em;
+  color: #a7dcff;
+  background: rgba(0, 0, 0, 0.8);
+  font-weight: 600;
+}
+
+.lw-word {
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 0 1px;
+  transition: background 0.15s ease;
+}
+.lw-word:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.lw-word-new {
+  color: #ffffff;
+}
+.lw-word-learning {
+  color: #ffb020;
+  border-bottom: 1px dashed #ffb020;
+}
+.lw-word-known {
+  color: #6be08b;
+}
+
+.lw-popup {
+  position: absolute;
+  z-index: 2147483647;
+  background: #3a2a20;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  min-width: 160px;
+  max-width: 280px;
+  direction: rtl;
+}
+.lw-popup-word {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 2px;
+  direction: ltr;
+  text-align: left;
+}
+.lw-popup-translation {
+  font-size: 13px;
+  color: #a7dcff;
+  margin-bottom: 8px;
+}
+.lw-popup-add {
+  background: #6b4229;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  width: 100%;
+}
+.lw-popup-add:hover {
+  background: #4f2e1c;
+}
+
+.lw-mini-btn {
+  position: absolute;
+  z-index: 2147483647;
+  background: #3a2a20;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+.lw-mini-btn:hover {
+  background: #241a13;
+}
+
+/* ===== المظهر الفاتح للبطاقات على الفيديو ===== */
+.lw-popup.lw-theme-light { background: #ffffff; color: #222; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+.lw-popup.lw-theme-light .lw-popup-add { background: #8a5a2b; }
+.lw-popup.lw-theme-light .lw-popup-add:hover { background: #6b4229; }
+.lw-mini-btn.lw-theme-light { background: #ffffff; color: #222; }
+.lw-mini-btn.lw-theme-light:hover { background: #eeeeee; }
+
+/* زر الاستماع في بطاقة الكلمة */
+.lw-popup-speak {
+  background: transparent; border: none; cursor: pointer;
+  font-size: 14px; padding: 0 2px; vertical-align: middle;
+}
