@@ -8,7 +8,7 @@ article into an English‑learning tool — with instant Arabic translation and 
 
 
 ## ✨ Features
-- **Live dual‑subtitle translation** (English → Arabic), word by word, on YouTube, Netflix, Disney+.
+- **Live dual‑subtitle translation** (English → Arabic), word by word, on YouTube.
 - **Select‑to‑translate** on any article.
 - **One‑tap flashcards** — tap a word to save it and track your progress.
 - **Fully customizable** — translation color, font size, light/dark theme.
