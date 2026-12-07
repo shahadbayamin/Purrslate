@@ -5,7 +5,7 @@ article into an English‑learning tool — with instant Arabic translation and 
 
 تعلّم الإنجليزية وأنت تشاهد: ترجمة فورية للعربية وبطاقات تعليمية ذكية على أي فيديو أو مقال.
 
-![Purrslate overview](screenshots/overview.png)
+
 
 ## ✨ Features
 - **Live dual‑subtitle translation** (English → Arabic), word by word, on YouTube, Netflix, Disney+.
@@ -13,7 +13,7 @@ article into an English‑learning tool — with instant Arabic translation and 
 - **One‑tap flashcards** — tap a word to save it and track your progress.
 - **Fully customizable** — translation color, font size, light/dark theme.
 
-![Features](screenshots/features.png)
+
 
 ## 🧩 Install on Chrome / Edge / Brave (Windows · macOS · Linux)
 1. Click the green **Code** button above → **Download ZIP**, then unzip it.
